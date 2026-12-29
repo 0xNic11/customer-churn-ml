@@ -101,7 +101,7 @@ Metrics are interpreted with attention to class imbalance and business cost trad
 - **Raw data**: `data/churn.csv`
 - **Preprocessed data**: `data/churn_preprocessed.csv`, created by the preprocessing notebook
 
-The older file in the `v1.0-data` release was made before the `TotalCharges` fix and should not be used.
+The same file is available in the [`v1.0-data` release](https://github.com/0xNic11/customer-churn-ml/releases/tag/v1.0-data).
 
 ## Notes for Reviewers
 This project is intentionally conservative.
