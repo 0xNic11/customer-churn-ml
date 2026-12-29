@@ -36,13 +36,14 @@ The objective of this project is to build a classification model that:
 
 - **churn_preprocessed.csv**  
   Cleaned and encoded dataset generated during preprocessing and used for modeling.
-  This file is created in a leakage-safe manner after the train/test split logic is defined.
+  Encoding uses fixed category mappings and no target information. Scaling, which learns from the data,
+  is fitted on the training split only.
 
 ## Workflow Summary
 1. **Preprocessing** (`notebooks/churn_day23_preprocessing.ipynb`)
    - Data inspection and cleaning
+   - Converting `TotalCharges` from text to numbers
    - Encoding categorical features
-   - Train/test split performed early to avoid leakage
 
 2. **Baseline Models** (`notebooks/churn_day24_baseline_models.ipynb`)
    - Simple, interpretable models used as performance benchmarks
@@ -59,6 +60,18 @@ The objective of this project is to build a classification model that:
 5. **Final Model** (`notebooks/churn_final_model.ipynb`)
    - Final model selection based on validation performance
    - Metrics interpreted in business-relevant terms
+
+## Results
+
+Held-out test set of 1,409 customers (26.5% churned), same stratified split for every model:
+
+| Model | Accuracy | Churn recall | Churn precision |
+|---|---|---|---|
+| **Logistic Regression (tuned, final)** | **80.4%** | **56%** | **65%** |
+| Decision Tree (max_depth=5) | 79.4% | 54% | 63% |
+| kNN (tuned) | 76.0% | 51% | 55% |
+
+Always predicting "no churn" would score 73.5% accuracy, so recall and precision matter more here.
 
 ## Evaluation Metrics
 - Accuracy (reported but not over-emphasized)
@@ -85,13 +98,10 @@ Metrics are interpreted with attention to class imbalance and business cost trad
 
 ## Data Access
 
-Due to GitHub file size limits, the preprocessed dataset is not stored directly in the repository.
-
 - **Raw data**: `data/churn.csv`
-- **Preprocessed data**:  
-  Download here → [churn_preprocessed.csv](https://github.com/0xNic11/customer-churn-ml/releases/download/v1.0-data/churn_preprocessed.csv)
+- **Preprocessed data**: `data/churn_preprocessed.csv`, created by the preprocessing notebook
 
-The preprocessed dataset is generated in a leakage-safe manner and matches the schema used in all notebooks.
+The older file in the `v1.0-data` release was made before the `TotalCharges` fix and should not be used.
 
 ## Notes for Reviewers
 This project is intentionally conservative.

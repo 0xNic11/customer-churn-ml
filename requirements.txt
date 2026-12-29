@@ -1,5 +1,5 @@
 numpy
 pandas
-scikit-learn
+scikit-learn<1.10  # notebooks use the 'penalty' argument, removed in 1.10
 matplotlib
 
